@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Data access is client-side Supabase queries guarded by RLS; private reads (applicants, venue, employer contact, admin stats) go through SECURITY DEFINER RPCs. Why: privacy must be enforced in the database, not the UI.
+- jobs.venue_address is excluded from column grants; read it only via get_venue(). Why: exact address is shared only after acceptance.
+- Policies that call has_role must be `to authenticated`; give anon its own policy. Why: anon cannot execute has_role.
+- Roles live in user_roles, set at signup by handle_new_user (student|employer only); admins are granted manually.
+- UI copy goes through src/lib/i18n.ts. Why: Kannada support later.
