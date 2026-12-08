@@ -15,6 +15,7 @@ import { Route as ApplicationsRouteImport } from './routes/applications'
 import { Route as EmployerRouteImport } from './routes/employer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as EmployersIdRouteImport } from './routes/employers.$id'
 import { Route as JobsIndexRouteImport } from './routes/jobs.index'
@@ -50,6 +51,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/employer': typeof EmployerRoute
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/employers/$id': typeof EmployersIdRoute
   '/jobs/$id': typeof JobsIdRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/employer': typeof EmployerRoute
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/employers/$id': typeof EmployersIdRoute
   '/jobs/$id': typeof JobsIdRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/employer': typeof EmployerRoute
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/employers/$id': typeof EmployersIdRoute
   '/jobs/$id': typeof JobsIdRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/employer'
     | '/login'
     | '/profile'
+    | '/reset-password'
     | '/signup'
     | '/employers/$id'
     | '/jobs/$id'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/employer'
     | '/login'
     | '/profile'
+    | '/reset-password'
     | '/signup'
     | '/employers/$id'
     | '/jobs/$id'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/employer'
     | '/login'
     | '/profile'
+    | '/reset-password'
     | '/signup'
     | '/employers/$id'
     | '/jobs/$id'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   EmployerRoute: typeof EmployerRoute
   LoginRoute: typeof LoginRoute
   ProfileRoute: typeof ProfileRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   EmployersIdRoute: typeof EmployersIdRoute
   JobsIdRoute: typeof JobsIdRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmployerRoute: EmployerRoute,
   LoginRoute: LoginRoute,
   ProfileRoute: ProfileRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   EmployersIdRoute: EmployersIdRoute,
   JobsIdRoute: JobsIdRoute,
