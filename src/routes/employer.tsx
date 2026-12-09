@@ -134,7 +134,7 @@ function PostJob({ onDone }: { onDone: () => void }) {
     setBusy(true);
     const { error } = await supabase.from("jobs").insert({ ...r.data, employer_id: session!.user.id, women_friendly: wf, safety_notes: notes });
     setBusy(false);
-    if (error) toast.error("Could not post job."); else { toast.success("Job posted!"); form.reset(); setNotes([]); setWf(false); void qc.invalidateQueries({ queryKey: ["emp-jobs"] }); onDone(); }
+    if (error) toast.error(error.code === "42501" ? "Your business must be verified by our team before you can post jobs." : "Could not post job."); else { toast.success("Job posted!"); form.reset(); setNotes([]); setWf(false); void qc.invalidateQueries({ queryKey: ["emp-jobs"] }); onDone(); }
   }
   const sel = "h-10 w-full rounded-md border bg-card px-3";
   return (
