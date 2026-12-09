@@ -22,6 +22,13 @@
       "when": 1796841720923,
       "tag": "0002_tighten_roles_and_job_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796841838316,
+      "tag": "0003_trust_backend_in_guards",
+      "breakpoints": true
     }
   ]
 }

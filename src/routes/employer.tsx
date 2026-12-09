@@ -122,6 +122,7 @@ function PostJob({ onDone }: { onDone: () => void }) {
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [wf, setWf] = useState(false);
+  const me = useQuery({ queryKey: ["emp-verified", session?.user.id], enabled: !!session, queryFn: async () => (await supabase.from("employers").select("verified").eq("id", session!.user.id).maybeSingle()).data });
   const [notes, setNotes] = useState<string[]>([]);
   const cats = useQuery({ queryKey: ["categories"], queryFn: async () => (await supabase.from("categories").select("name").eq("active", true)).data ?? [] });
   const SAFETY = ["Women supervisor on site", "Daytime hours", "Public venue", "Transport provided", "Meals provided"];
@@ -137,6 +138,8 @@ function PostJob({ onDone }: { onDone: () => void }) {
     if (error) toast.error(error.code === "42501" ? "Your business must be verified by our team before you can post jobs." : "Could not post job."); else { toast.success("Job posted!"); form.reset(); setNotes([]); setWf(false); void qc.invalidateQueries({ queryKey: ["emp-jobs"] }); onDone(); }
   }
   const sel = "h-10 w-full rounded-md border bg-card px-3";
+  if (me.isLoading) return <div className="h-32 animate-pulse rounded-2xl bg-muted" />;
+  if (me.data && !me.data.verified) return <p className="max-w-2xl rounded-2xl border bg-warning/15 p-5 text-sm">Your business is awaiting verification by our team. You can post jobs as soon as you're verified. Meanwhile, complete your Business profile.</p>;
   return (
     <form onSubmit={onSubmit} className="grid max-w-2xl gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-2" noValidate>
       <div className="sm:col-span-2"><Label htmlFor="title">Job title</Label><Input id="title" name="title" placeholder="Wedding helper" /></div>
