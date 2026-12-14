@@ -45,11 +45,13 @@ function Home() {
 
   return (
     <div>
-      <section className="bg-hero text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 md:py-16">
-          <h1 className="max-w-xl text-3xl font-extrabold leading-tight md:text-5xl">{t("tagline")}</h1>
-          <p className="mt-3 max-w-lg opacity-85">Evening, weekend and one-day jobs that fit your college timetable, in Mangaluru and Tumakuru.</p>
-          <form className="mt-6 grid max-w-2xl gap-3 rounded-2xl bg-card p-4 text-foreground shadow-lg md:grid-cols-[1fr_1fr_auto]"
+      <section className="relative overflow-hidden rounded-b-[2rem] bg-hero text-primary-foreground">
+        <div aria-hidden="true" className="watermark absolute inset-x-0 -bottom-4 text-center text-[18vw] md:text-[11rem]">FIND MY WORK</div>
+        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 md:pb-24 md:pt-20">
+          <p className="reveal mb-4 inline-flex rounded-full border border-primary-foreground/25 px-3 py-1 text-xs font-medium uppercase tracking-widest opacity-80">Mangaluru · Tumakuru</p>
+          <h1 className="reveal max-w-3xl text-4xl font-extrabold leading-[1.02] md:text-7xl" style={{ animationDelay: "120ms" }}>{t("tagline")}</h1>
+          <p className="reveal mt-4 max-w-lg text-lg opacity-85" style={{ animationDelay: "240ms" }}>Evening, weekend and one-day jobs that fit your college timetable, in Mangaluru and Tumakuru.</p>
+          <form className="reveal mt-8 grid max-w-2xl gap-3 rounded-[1.5rem] bg-card p-4 text-foreground shadow-lg md:grid-cols-[1fr_1fr_auto]"
             onSubmit={(e) => { e.preventDefault(); void navigate({ to: "/jobs", search: { city, ...(category ? { category } : {}) } }); }}>
             <label className="text-sm font-medium">City
               <div className="mt-1 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
@@ -66,9 +68,9 @@ function Home() {
             </label>
             <Button type="submit" size="lg" className="h-12 self-end bg-accent text-base text-accent-foreground hover:bg-accent/90"><Search className="h-5 w-5" />{t("findJobs")}</Button>
           </form>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="reveal mt-5 flex flex-wrap gap-2" style={{ animationDelay: "480ms" }}>
             {chips.map((c) => (
-              <Link key={c.label} to="/jobs" search={{ city, ...c.search }} className="rounded-full border border-primary-foreground/30 px-3 py-1.5 text-sm hover:bg-primary-foreground/10">{c.label}</Link>
+              <Link key={c.label} to="/jobs" search={{ city, ...c.search }} className="rounded-full border border-primary-foreground/30 px-4 py-2 text-sm font-medium transition-colors hover:bg-primary-foreground hover:text-primary">{c.label}</Link>
             ))}
           </div>
         </div>
@@ -78,29 +80,29 @@ function Home() {
         <div className="-mt-0 flex items-center gap-3 border-b py-3 text-sm"><Lock className="h-4 w-4 shrink-0 text-accent" />{t("privacyStrip")}</div>
 
         <section className="mt-8">
-          <div className="mb-3 flex items-center justify-between"><h2 className="flex items-center gap-2 text-xl font-bold text-primary"><ShieldCheck className="h-5 w-5 text-accent" />Women-friendly jobs</h2>
+          <div className="mb-3 flex items-center justify-between"><h2 className="flex items-center gap-2 text-2xl font-extrabold text-primary md:text-3xl"><ShieldCheck className="h-5 w-5 text-accent" />Women-friendly jobs</h2>
             <Link to="/jobs" search={{ wf: true }} className="text-sm font-medium text-accent">See all</Link></div>
           {jobs.isLoading ? <CardSkeletons /> : jobs.isError ? <p className="text-destructive">Couldn't load jobs. Please refresh.</p> :
             <div className="grid gap-3 md:grid-cols-3">{wf.map((j) => <JobCard key={j.id} job={j} />)}</div>}
         </section>
 
         <section className="mt-8">
-          <div className="mb-3 flex items-center justify-between"><h2 className="text-xl font-bold text-primary">Featured jobs</h2>
+          <div className="mb-3 flex items-center justify-between"><h2 className="text-2xl font-extrabold text-primary md:text-3xl">Featured jobs</h2>
             <Link to="/jobs" className="text-sm font-medium text-accent">Browse jobs</Link></div>
           {jobs.isLoading ? <CardSkeletons /> : <div className="grid gap-3 md:grid-cols-3">{featured.map((j) => <JobCard key={j.id} job={j} />)}</div>}
         </section>
 
         <section className="mt-10">
-          <h2 className="mb-4 text-xl font-bold text-primary">How Find My Work works</h2>
+          <h2 className="mb-4 text-2xl font-extrabold text-primary md:text-3xl">How Find My Work works</h2>
           <ol className="grid gap-3 md:grid-cols-3">
             {[["1", "Make a free profile", "Add your skills, city and the days you're free."], ["2", "Apply in one tap", "Pick jobs that fit your timetable. Employers see your first name only."], ["3", "Get hired & paid", "Once accepted you get the venue and contact details. Payment date is shown upfront."]].map(([n, h, p]) => (
-              <li key={n} className="rounded-2xl border bg-card p-4"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent font-bold text-accent-foreground">{n}</span><h3 className="mt-2 font-semibold">{h}</h3><p className="text-sm text-muted-foreground">{p}</p></li>
+              <li key={n} className="rounded-[2rem] bg-primary p-6 text-primary-foreground"><span className="text-5xl font-extrabold text-accent">0{n}</span><h3 className="mt-4 text-lg font-bold">{h}</h3><p className="mt-1 text-sm opacity-75">{p}</p></li>
             ))}
           </ol>
         </section>
 
         <section className="mt-10 grid gap-3 md:grid-cols-2">
-          <div className="rounded-2xl bg-secondary p-5">
+          <div className="rounded-[2rem] bg-secondary p-6">
             <h3 className="font-bold text-primary">For students</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li className="flex gap-2"><CalendarClock className="h-4 w-4 text-accent" />Shifts after college and on weekends</li>
@@ -109,7 +111,7 @@ function Home() {
               <li className="flex gap-2"><Lock className="h-4 w-4 text-accent" />Phone number hidden until you're hired</li>
             </ul>
           </div>
-          <div className="rounded-2xl border bg-card p-5">
+          <div className="rounded-[2rem] border bg-card p-6">
             <h3 className="font-bold text-primary">For employers</h3>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex gap-2"><Users className="h-4 w-4" />Reach local students for events, catering and retail</li>

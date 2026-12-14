@@ -64,7 +64,7 @@
   --color-chart-5: var(--chart-5);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -128,4 +128,14 @@
 
 @utility bg-hero {
   background-image: var(--gradient-hero);
+}
+
+body { letter-spacing: -0.01em; }
+h1, h2, h3 { letter-spacing: -0.03em; }
+
+@keyframes reveal-up { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+@utility reveal { animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility watermark {
+  font-weight: 800; line-height: 1; letter-spacing: -0.05em; user-select: none; pointer-events: none;
+  color: color-mix(in oklab, var(--primary-foreground) 7%, transparent);
 }

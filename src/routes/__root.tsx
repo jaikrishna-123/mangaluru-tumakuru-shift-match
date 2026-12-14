@@ -13,6 +13,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth";
 import { Header, Footer, BottomNav } from "@/components/app/Shell";
 import { Toaster } from "@/components/ui/sonner";
+import { IntroLoader, SmoothScroll } from "@/components/app/Motion";
 import { logVisit } from "@/lib/visits";
 
 import appCss from "../styles.css?url";
@@ -102,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -131,7 +132,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <VisitLogger />
+        <VisitLogger /><IntroLoader /><SmoothScroll />
         <div className="flex min-h-screen flex-col pb-16 md:pb-0">
           <Header />
           <div className="flex-1"><Outlet /></div>
