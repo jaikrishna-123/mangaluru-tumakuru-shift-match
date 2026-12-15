@@ -66,7 +66,7 @@ function Home() {
                 {(cats.data ?? []).map((c) => <option key={c.name}>{c.name}</option>)}
               </select>
             </label>
-            <Button type="submit" size="lg" className="h-12 self-end bg-accent text-base text-accent-foreground hover:bg-accent/90"><Search className="h-5 w-5" />{t("findJobs")}</Button>
+            <Button type="submit" size="lg" className="h-12 self-end bg-action text-base text-action-foreground hover:bg-action/90"><Search className="h-5 w-5" />{t("findJobs")}</Button>
           </form>
           <div className="reveal mt-5 flex flex-wrap gap-2" style={{ animationDelay: "480ms" }}>
             {chips.map((c) => (

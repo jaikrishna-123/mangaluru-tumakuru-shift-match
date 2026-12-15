@@ -84,7 +84,7 @@ function JobDetail() {
               : !session ? <Button asChild className="w-full" size="lg"><Link to="/login">Log in to apply</Link></Button>
               : !roles.includes("student") ? <p className="text-center text-sm text-muted-foreground">Only student accounts can apply.</p>
               : myApp.data ? <p className="text-center text-sm">You applied · <span className="font-semibold capitalize">{myApp.data.status}</span> · <Link to="/applications" className="text-accent">Track</Link></p>
-              : <Button onClick={apply} disabled={busy} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">{busy ? "Applying…" : "Apply now"}</Button>}
+              : <Button onClick={apply} disabled={busy} size="lg" className="w-full bg-action text-action-foreground hover:bg-action/90">{busy ? "Applying…" : "Apply now"}</Button>}
           </div>
           <ReportButton type="job" id={j.id} label="Report job" />
         </aside>
