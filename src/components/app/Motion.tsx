@@ -27,7 +27,7 @@ export function IntroLoader() {
       <div>
         <p className="mb-4 max-w-xs text-sm opacity-70">{t("tagline")}</p>
         <div className="text-7xl font-extrabold tabular-nums tracking-tighter md:text-9xl">{String(count).padStart(3, "0")}</div>
-        <div className="mt-4 h-px w-full bg-primary-foreground/20"><div className="h-px bg-accent" style={{ width: `${count}%` }} /></div>
+        <div className="mt-4 h-px w-full bg-primary-foreground/20"><div className="h-px bg-accent-soft" style={{ width: `${count}%` }} /></div>
       </div>
     </div>
   );

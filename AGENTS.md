@@ -36,3 +36,4 @@ use the editor.
 - Roles live in user_roles, set at signup by handle_new_user (student|employer only); admins are granted manually.
 - UI copy goes through src/lib/i18n.ts. Why: Kannada support later.
 - Page motion (intro loader, smooth scroll) lives in src/components/app/Motion.tsx and respects prefers-reduced-motion. Why: low-end phones and accessibility.
+- Use `accent` for text/actions on light surfaces and `accent-soft` for highlights on dark primary surfaces. Why: each green keeps readable contrast against its background.

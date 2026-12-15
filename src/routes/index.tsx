@@ -96,7 +96,7 @@ function Home() {
           <h2 className="mb-4 text-2xl font-extrabold text-primary md:text-3xl">How Find My Work works</h2>
           <ol className="grid gap-3 md:grid-cols-3">
             {[["1", "Make a free profile", "Add your skills, city and the days you're free."], ["2", "Apply in one tap", "Pick jobs that fit your timetable. Employers see your first name only."], ["3", "Get hired & paid", "Once accepted you get the venue and contact details. Payment date is shown upfront."]].map(([n, h, p]) => (
-              <li key={n} className="rounded-[2rem] bg-primary p-6 text-primary-foreground"><span className="text-5xl font-extrabold text-accent">0{n}</span><h3 className="mt-4 text-lg font-bold">{h}</h3><p className="mt-1 text-sm opacity-75">{p}</p></li>
+              <li key={n} className="rounded-[2rem] bg-primary p-6 text-primary-foreground"><span className="text-5xl font-extrabold text-accent-soft">0{n}</span><h3 className="mt-4 text-lg font-bold">{h}</h3><p className="mt-1 text-sm opacity-75">{p}</p></li>
             ))}
           </ol>
         </section>
