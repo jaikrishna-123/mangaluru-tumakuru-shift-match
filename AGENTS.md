@@ -37,3 +37,5 @@ use the editor.
 - UI copy goes through src/lib/i18n.ts. Why: Kannada support later.
 - Page motion (intro loader, smooth scroll) lives in src/components/app/Motion.tsx and respects prefers-reduced-motion. Why: low-end phones and accessibility.
 - Use `accent` for readable amber text on light surfaces, `accent-soft` for gold highlights on dark surfaces, and `action`/`action-foreground` for gold job-action buttons. Why: separate text and fill colors preserve contrast.
+
+- Authenticated application updates are granted on `status` only; keep applicant, job, and submission fields immutable. Why: employers must not redirect acceptance to a non-applicant and expose private contacts.

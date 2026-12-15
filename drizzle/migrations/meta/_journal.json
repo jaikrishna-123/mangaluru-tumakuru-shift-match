@@ -29,6 +29,13 @@
       "when": 1796841838316,
       "tag": "0003_trust_backend_in_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797355347541,
+      "tag": "0004_restrict_application_updates_to_status",
+      "breakpoints": true
     }
   ]
 }
