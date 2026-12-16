@@ -36,6 +36,13 @@
       "when": 1797355347541,
       "tag": "0004_restrict_application_updates_to_status",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797441111710,
+      "tag": "0005_student_job_interest_matches",
+      "breakpoints": true
     }
   ]
 }

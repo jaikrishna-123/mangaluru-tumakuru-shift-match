@@ -129,6 +129,43 @@ export type Database = {
         }
         Relationships: []
       }
+      job_alerts: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_alerts_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "job_alerts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       jobs: {
         Row: {
           area: string
@@ -216,6 +253,9 @@ export type Database = {
           experience: string
           full_name: string
           id: string
+          job_alert_categories: string[]
+          job_alert_channel: string
+          job_alerts_enabled: boolean
           phone: string
           skills: string[]
         }
@@ -228,6 +268,9 @@ export type Database = {
           experience?: string
           full_name?: string
           id: string
+          job_alert_categories?: string[]
+          job_alert_channel?: string
+          job_alerts_enabled?: boolean
           phone?: string
           skills?: string[]
         }
@@ -239,6 +282,9 @@ export type Database = {
           experience?: string
           full_name?: string
           id?: string
+          job_alert_categories?: string[]
+          job_alert_channel?: string
+          job_alerts_enabled?: boolean
           phone?: string
           skills?: string[]
         }
@@ -398,6 +444,17 @@ export type Database = {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
+        }
+        Returns: boolean
+      }
+      job_matches_interests: {
+        Args: {
+          available_shifts: string[]
+          interested_categories: string[]
+          posted_category: string
+          posted_city: string
+          posted_shift: string
+          student_city: string
         }
         Returns: boolean
       }

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { JobAlertsPanel } from "@/components/app/JobAlertsPanel";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [{ title: "My profile – Find My Work" }, { name: "description", content: "Manage your private profile." }, { property: "og:title", content: "My profile" }, { property: "og:description", content: "Manage your private profile." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -60,6 +61,7 @@ function Profile() {
         </>}
         <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Save profile"}</Button>
       </form>
+      {roles.includes("student") && <JobAlertsPanel />}
     </Page>
   );
 }
