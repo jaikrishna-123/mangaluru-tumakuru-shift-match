@@ -15,11 +15,11 @@ const en = {
   alertCategories: "Interested job types",
   alertTracking: "Save new matching jobs",
   alertConsent: "Your choices stay private. Only new open jobs posted after you save your interests are matched.",
-  alertEmailPending: "Email delivery is not active yet. The site owner needs to set up a sender domain. Your interests and matching jobs can still be saved here.",
-  alertEmailDestination: "When email delivery is activated, alerts will go to your account email, including Gmail addresses, even when you are not browsing.",
+  alertWhatsappPending: "WhatsApp delivery is not active yet. The site owner needs to connect a WhatsApp Business number and get the alert message approved. Your interests and matching jobs can still be saved here.",
+  alertWhatsappDestination: "After setup and your permission, matching job alerts can reach the WhatsApp mobile number in your profile even when you are not browsing. No email alerts will be sent.",
   alertSave: "Save job interests",
   alertSaving: "Saving interests…",
-  alertSaved: "Job interests saved. Email delivery is awaiting setup.",
+  alertSaved: "Job interests saved. WhatsApp delivery is awaiting setup.",
   alertError: "Could not save job interests. Please try again.",
   alertChoose: "Choose at least one job type before turning on matching.",
   alertLoadError: "Could not load job interests. Please try again.",
@@ -29,7 +29,7 @@ const en = {
   alertUnavailable: "This job is no longer available.",
   alertView: "View job",
   alertLoading: "Loading job interests…",
-  alertEmailBadge: "Email · setup pending",
+  alertWhatsappBadge: "WhatsApp only · setup pending",
 };
 export type Dict = typeof en;
 const dicts: Record<Lang, Partial<Dict>> = { en, kn: {} };

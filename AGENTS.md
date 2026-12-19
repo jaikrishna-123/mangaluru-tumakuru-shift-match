@@ -41,4 +41,4 @@ use the editor.
 - Authenticated application updates are granted on `status` only; keep applicant, job, and submission fields immutable. Why: employers must not redirect acceptance to a non-applicant and expose private contacts.
 
 - Job-interest matching runs on new job inserts in the database; job_alerts contains private in-app matches, not an email queue. Why: matches must exist even when students are offline, with owner-only access.
-- Email alerts use managed app email sending only after sender-domain setup; do not treat saved interests as active delivery. Why: avoid promising messages before the service is connected.
+- WhatsApp alerts require a connected Business number, recipient consent, an approved template and persisted delivery callbacks; do not treat saved interests as active delivery. Why: saved matches alone do not prove off-site messages were sent.

@@ -30,11 +30,11 @@ describe('Student job interests', () => {
     await waitFor(() => expect(mocks.error).toHaveBeenCalled());
     expect(mocks.update).not.toHaveBeenCalled();
   });
-  it('saves selected interests with email-only preference', async () => {
+  it('saves selected interests with WhatsApp-only preference', async () => {
     openPanel();
     fireEvent.click(await screen.findByLabelText('Catering'));
     fireEvent.click(screen.getByLabelText('Save new matching jobs'));
     fireEvent.click(screen.getByRole('button', { name: 'Save job interests' }));
-    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith({ job_alert_categories: ['Catering'], job_alerts_enabled: true, job_alert_channel: 'email' }));
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith({ job_alert_categories: ['Catering'], job_alerts_enabled: true, job_alert_channel: 'whatsapp' }));
   });
 });

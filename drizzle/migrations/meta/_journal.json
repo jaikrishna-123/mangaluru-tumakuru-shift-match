@@ -43,6 +43,13 @@
       "when": 1797441111710,
       "tag": "0005_student_job_interest_matches",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797668163488,
+      "tag": "0006_private_job_matches_whatsapp_default",
+      "breakpoints": true
     }
   ]
 }
