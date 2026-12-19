@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Bell, MessageCircle } from "lucide-react";
+import { Bell } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -46,7 +46,7 @@ export function JobAlertsPanel() {
     mutationFn: async (input: { categories: string[]; enabled: boolean }) => {
       if (input.enabled && !input.categories.length) throw new Error(t("alertChoose"));
       const { data, error } = await supabase.from("profiles").update({
-        job_alert_categories: input.categories, job_alerts_enabled: input.enabled, job_alert_channel: "whatsapp",
+        job_alert_categories: input.categories, job_alerts_enabled: input.enabled,
       }).eq("id", uid).select("id").single();
       if (error || !data) throw new Error(t("alertError"));
     },
@@ -71,7 +71,7 @@ export function JobAlertsPanel() {
         <fieldset disabled={save.isPending}><legend className="mb-2 text-sm font-semibold">{t("alertCategories")}</legend><div className="grid gap-2 sm:grid-cols-2">{names.map((name) => <label key={name} className="flex items-center gap-2 rounded-xl border p-3 text-sm"><input type="checkbox" checked={selected.includes(name)} onChange={(e) => setChosen(e.target.checked ? [...selected, name] : selected.filter((c) => c !== name))} className="h-4 w-4 accent-primary" />{name}</label>)}</div></fieldset>
         <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={tracking} disabled={save.isPending} onChange={(e) => setEnabled(e.target.checked)} className="h-4 w-4 accent-primary" />{t("alertTracking")}</label>
         <p className="text-xs text-muted-foreground">{t("alertConsent")}</p>
-        <div className="space-y-2 rounded-xl bg-secondary p-4 text-sm"><p className="flex items-center gap-2 font-semibold"><MessageCircle className="h-4 w-4" aria-hidden="true" />{t("alertWhatsappBadge")}</p><p>{t("alertWhatsappPending")}</p><p className="text-muted-foreground">{t("alertWhatsappDestination")}</p></div>
+        <p className="rounded-xl bg-secondary p-4 text-sm">{t("alertInAppOnly")}</p>
         <Button type="submit" disabled={save.isPending}>{save.isPending ? t("alertSaving") : t("alertSave")}</Button>
       </form>
       <div className="border-t pt-4"><h3 className="mb-3 font-semibold">{t("alertMatches")}</h3>

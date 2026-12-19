@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { JobCard, JOB_SELECT, CardSkeletons, type JobRow } from "@/components/app/JobCard";
 import { Page } from "@/components/app/Shell";
 import { CITIES, SHIFTS } from "@/lib/format";
+import { useAuth } from "@/lib/auth";
+import { t } from "@/lib/i18n";
 
 type S = { city?: string; category?: string; shift?: string; wf?: boolean; q?: string };
 export const Route = createFileRoute("/jobs/")({
@@ -25,6 +27,7 @@ export const Route = createFileRoute("/jobs/")({
 });
 
 function SearchPage() {
+  const { roles } = useAuth();
   const s = Route.useSearch();
   const navigate = Route.useNavigate();
   const city = s.city ?? "Mangaluru";
@@ -51,6 +54,7 @@ function SearchPage() {
 
   return (
     <Page title="Job search">
+      {roles.includes("student") && <div className="mb-4 rounded-2xl border bg-secondary p-4"><p className="font-semibold text-primary">{t("alertMatches")}</p><p className="mt-1 text-sm text-muted-foreground">{t("alertBrowseIntro")}</p><Link to="/profile" hash="job-alerts-title" className="mt-2 inline-block text-sm font-semibold text-accent underline">{t("alertBrowseLink")}</Link></div>}
       <input defaultValue={s.q ?? ""} placeholder="Search job title…" maxLength={60}
         onKeyDown={(e) => { if (e.key === "Enter") set({ q: (e.target as HTMLInputElement).value || undefined }); }}
         className="mb-3 h-11 w-full rounded-xl border bg-card px-3" aria-label="Search job title" />
